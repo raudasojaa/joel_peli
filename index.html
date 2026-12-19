@@ -256,8 +256,15 @@ async function start(blob, remember) {
   progress("Käynnistetään peliä…", 0.92, "Ladataan ScummVM-moottoria");
 
   window.scummvmNoMidi = true;
-  window.scummvmArgs = ["--path=" + GAME_DIR, "director"];
+  try { await loadScript("extra-data.js"); } catch (e) { return fail("ScummVM:n datatiedostojen lataus epäonnistui."); }
+  window.scummvmArgs = ["--path=" + GAME_DIR, "--extrapath=/extra", "director"];
   window.scummvmMount = FS => {
+    FS.mkdirTree("/extra");
+    for (const [name, b64] of Object.entries(window.scummvmExtraFiles || {})) {
+      const bin = atob(b64), out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      FS.writeFile("/extra/" + name, out);
+    }
     for (const f of files) {
       const full = GAME_DIR + f.path, dir = full.slice(0, full.lastIndexOf("/"));
       FS.mkdirTree(dir);
@@ -280,10 +287,15 @@ async function start(blob, remember) {
     onExit: () => show("ended"),
     onAbort: () => fail("Peli kaatui. Lataa sivu uudelleen ja yritä uudestaan."),
   };
-  const s = document.createElement("script");
-  s.src = "scummvm.js";
-  s.onerror = () => fail("ScummVM-moottorin lataus epäonnistui.");
-  document.body.appendChild(s);
+  loadScript("scummvm.js").catch(() => fail("ScummVM-moottorin lataus epäonnistui."));
+}
+
+function loadScript(src) {
+  return new Promise((res, rej) => {
+    const s = document.createElement("script");
+    s.src = src; s.onload = res; s.onerror = rej;
+    document.body.appendChild(s);
+  });
 }
 
 /* ---------- tapahtumat ---------- */

@@ -45,7 +45,8 @@ toimia väärin.
 | --- | --- |
 | `index.html` | Käynnistyssivu: levykuvan valinta, ISO 9660 -purku, ScummVM:n käynnistys |
 | `scummvm.js`, `scummvm.wasm` | ScummVM (vain Director-moottori) WebAssemblynä |
-| `data/` | ScummVM:n käyttöliittymäteemat, fontit ja käännökset |
+| `extra-data.js` | Director-moottorin datatiedostot (Mac-käyttöliittymä, fontit, merkistöt) base64-muodossa |
+| `data/` | ScummVM:n käyttöliittymäteemat, käännökset ja ohje (valinnaisia) |
 | `scummvm-build/build.sh` | Skripti, jolla `scummvm.*` ja `data/` rakennetaan uudelleen |
 | `scummvm-build/selain-koukut.patch` | Pieni muutos ScummVM:ään (alla) |
 | `COPYING.ScummVM` | ScummVM:n GPL-lisenssi |

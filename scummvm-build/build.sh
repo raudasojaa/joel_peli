@@ -36,13 +36,21 @@ emmake make dist-emscripten
 cp scummvm.js scummvm.wasm "$REPO/"
 cp COPYING "$REPO/COPYING.ScummVM"
 mkdir -p "$REPO/data"
-for f in scummmodern.zip scummclassic.zip encoding.dat classicmacfonts.dat macgui.dat translations.dat helpdialog.zip; do
+# Teemat, käännökset ja ohje (valinnaisia: ilman niitä ScummVM käyttää sisäistä teemaa)
+for f in scummmodern.zip scummclassic.zip translations.dat helpdialog.zip; do
   cp "build-emscripten/data/$f" "$REPO/data/"
 done
-python3 - "$REPO/data" <<'EOF'
-import json, os, sys
-d = sys.argv[1]
-idx = {f: os.path.getsize(os.path.join(d, f)) for f in sorted(os.listdir(d)) if f != "index.json"}
-open(os.path.join(d, "index.json"), "w").write(json.dumps(idx))
+# Director-moottorin tarvitsemat datatiedostot pakataan extra-data.js:ään (sivu kirjoittaa ne /extra-kansioon)
+python3 - "$REPO" build-emscripten/data <<'EOF'
+import base64, json, os, sys
+repo, src = sys.argv[1], sys.argv[2]
+files = ["macgui.dat", "classicmacfonts.dat", "encoding.dat"]
+d = {f: base64.b64encode(open(os.path.join(src, f), "rb").read()).decode() for f in files}
+open(os.path.join(repo, "extra-data.js"), "w").write(
+    "// ScummVM data files (macgui.dat, classicmacfonts.dat, encoding.dat) from ScummVM, GPLv3+, base64.\n"
+    "window.scummvmExtraFiles = " + json.dumps(d) + ";\n")
+dd = os.path.join(repo, "data")
+idx = {f: os.path.getsize(os.path.join(dd, f)) for f in sorted(os.listdir(dd)) if f != "index.json"}
+open(os.path.join(dd, "index.json"), "w").write(json.dumps(idx))
 EOF
 echo "Valmis: $REPO"
