@@ -1,0 +1,75 @@
+diff --git a/backends/fs/emscripten/emscripten-fs-factory.cpp b/backends/fs/emscripten/emscripten-fs-factory.cpp
+index 6047b195..28812947 100644
+--- a/backends/fs/emscripten/emscripten-fs-factory.cpp
++++ b/backends/fs/emscripten/emscripten-fs-factory.cpp
+@@ -38,13 +38,17 @@ EM_ASYNC_JS(void, _initSettings, (const char *pathPtr), {
+ 		const path = UTF8ToString(pathPtr);
+ 		const settingsPath = path + "/scummvm.ini";
+ 		
+-		// Mount the filesystem
+-		FS.mount(IDBFS, { autoPersist: true }, path);
+-		
+-		// Sync the filesystem
+-		await new Promise((resolve, reject) => {
+-			FS.syncfs(true, (err) => err ? reject(err) : resolve());
+-		});
++		// Mount the filesystem (persistent if IndexedDB is usable; otherwise stay in memory)
++		try {
++			FS.mount(IDBFS, { autoPersist: true }, path);
++			await new Promise((resolve, reject) => {
++				FS.syncfs(true, (err) => err ? reject(err) : resolve());
++			});
++		} catch (idbErr) {
++			console.warn("IndexedDB not available, settings and saves stay in memory:", idbErr);
++			try { FS.unmount(path); } catch (e) {}
++			try { FS.mkdirTree(path); } catch (e) {}
++		}
+ 		
+ 		// Check if settings file exists and download if needed
+ 		if (!FS.analyzePath(settingsPath).exists) {
+@@ -56,8 +60,6 @@ EM_ASYNC_JS(void, _initSettings, (const char *pathPtr), {
+ 		}
+ 	} catch (err) {
+ 		console.error("Error initializing files:", err);
+-		alert("Error initializing files: " + err);
+-		throw err;
+ 	}
+ });
+ 
+diff --git a/dists/emscripten/custom_shell-pre.js b/dists/emscripten/custom_shell-pre.js
+index c567e001..5f8033e9 100644
+--- a/dists/emscripten/custom_shell-pre.js
++++ b/dists/emscripten/custom_shell-pre.js
+@@ -1,6 +1,10 @@
+ /*global Module*/
+ Module["arguments"] = [];
+ 
++// A host page can pass arguments directly and mount files before main() runs
++if (Array.isArray(window.scummvmArgs)) {
++    Module["arguments"] = window.scummvmArgs.slice();
++} else
+ // Add all parameters passed via the fragment identifier
+ if (window.location.hash.length > 0) {
+     params = decodeURI(window.location.hash.substring(1)).split(" ")
+@@ -11,7 +15,9 @@ if (window.location.hash.length > 0) {
+ 
+ // MIDI support
+ var midiOutputMap;
+-if (!("requestMIDIAccess" in navigator)) {
++if (window.scummvmNoMidi) {
++	// host page opted out: no MIDI permission prompt
++} else if (!("requestMIDIAccess" in navigator)) {
+ 	console.error("No MIDI support in your browser.");
+ } else {
+ 	navigator
+@@ -23,3 +29,10 @@ if (!("requestMIDIAccess" in navigator)) {
+ 			};
+ 		});
+ }
++
++Module["preRun"] = Module["preRun"] || [];
++Module["preRun"].push(function () {
++    if (typeof window.scummvmMount === "function") {
++        window.scummvmMount(FS);
++    }
++});

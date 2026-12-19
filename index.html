@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pekka Poron Joulukuu</title>
+<meta name="claude:search" content="Selainversio vuoden 1995 suomalaisesta joulukalenteripelistä Pekka Poron Joulukuu. Pelaaja lataa pelin levykuvan Internet Archivesta ja valitsee sen, minkä jälkeen alkuperäinen Macromedia Director -peli käynnistyy selaimessa ScummVM:n avulla. Lumisessa yösinisessä kehyksessä on 4:3-pelialue, edistymispalkki ja koko näytön painike. Retropeli, joulukalenteri, emulaattori.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Lobster&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--night:#0f2340;--deep:#091629;--snow:#f4f7fb;--red:#d22a35;--red2:#a71b27;--gold:#f7c948;--green:#13704a;--ink:#f4f7fb;--muted:#b9c7dc}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--deep)}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;
+ background:
+  radial-gradient(circle at 20% 12%,#ffffff22 0 1.5px,transparent 2px) 0 0/90px 90px,
+  radial-gradient(circle at 70% 40%,#ffffff1c 0 1px,transparent 1.5px) 0 0/60px 60px,
+  radial-gradient(circle at 40% 80%,#ffffff18 0 2px,transparent 2.5px) 0 0/130px 130px,
+  linear-gradient(180deg,var(--deep) 0%,var(--night) 55%,#1b3a5f 100%)}
+@media (prefers-reduced-motion:no-preference){body{animation:snow 40s linear infinite}}
+@keyframes snow{to{background-position:0 900px,0 600px,0 1300px,0 0}}
+header{max-width:1040px;margin:0 auto;padding:28px 16px 8px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px}
+h1{margin:0;line-height:1.05;font-weight:400}
+h1 .a{display:block;font:36px/1 Lobster,cursive;color:var(--snow);text-shadow:2px 2px 0 var(--red)}
+h1 .b{display:block;font:700 52px/1 Fredoka,sans-serif;letter-spacing:.02em;color:#2fae6e;text-shadow:3px 3px 0 var(--snow),5px 5px 0 var(--red)}
+header p{margin:0;color:var(--muted);font-size:15px;max-width:34ch}
+main{max-width:1040px;margin:0 auto;padding:12px 16px 40px}
+.frame{max-width:max(320px,calc((100vh - 120px) * 4 / 3));margin-inline:auto;position:relative;background:linear-gradient(180deg,var(--red),var(--red2));border-radius:22px;padding:14px;box-shadow:0 18px 40px #0008,inset 0 2px 0 #ffffff40}
+.frame::before{content:"";position:absolute;left:50%;top:-14px;width:46px;height:28px;transform:translateX(-50%);background:var(--gold);border-radius:14px 14px 6px 6px;box-shadow:inset 0 -4px 0 #0002}
+.stage{position:relative;aspect-ratio:4/3;width:100%;background:#000;border-radius:12px;overflow:hidden}
+#canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;outline:none;background:#000}
+.panel{position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center;
+ background:radial-gradient(ellipse at 50% 120%,#2c5a86 0%,var(--night) 60%,var(--deep) 100%)}
+.panel[hidden]{display:none}
+.card{width:min(560px,100%)}
+.card h2{margin:0 0 6px;font:600 28px/1.15 Fredoka,sans-serif;color:var(--snow)}
+.card p{margin:0 0 14px;color:var(--muted)}
+ol{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px;text-align:start}
+ol li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;background:#ffffff10;border:1px solid #ffffff22;border-radius:14px;padding:12px 14px}
+ol li b.n{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--gold);color:#3a2600;font:700 18px Fredoka,sans-serif}
+ol li span{font-size:15px}
+a{color:var(--gold)}
+.btn{appearance:none;border:0;border-radius:999px;min-height:48px;padding:10px 22px;font:800 17px Nunito,sans-serif;cursor:pointer;background:var(--gold);color:#3a2600;box-shadow:0 4px 0 #b8871a}
+.btn:hover{filter:brightness(1.06)}.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #b8871a}
+.btn.alt{background:var(--snow);color:var(--night);box-shadow:0 4px 0 #9fb0c6}
+.btn:focus-visible,.ghost:focus-visible,label.drop:focus-within{outline:3px solid var(--snow);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+label.drop{display:block;border:2px dashed #ffffff55;border-radius:16px;padding:16px;cursor:pointer;transition:background .15s}
+label.drop.over{background:#ffffff1a;border-color:var(--gold)}
+label.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.small{font-size:14px;color:var(--muted)}
+.check{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:var(--muted);margin-top:10px;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--gold)}
+.bar{height:14px;border-radius:999px;background:#ffffff22;overflow:hidden;margin:14px 0 8px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#fff2b8);transition:width .2s}
+.err{color:#ffb3b8;font-weight:700}
+.tools{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:14px}
+.ghost{appearance:none;background:#ffffff14;color:var(--snow);border:1px solid #ffffff33;border-radius:999px;min-height:44px;padding:8px 18px;font:700 15px Nunito,sans-serif;cursor:pointer}
+.ghost:hover{background:#ffffff24}
+.ghost[disabled]{opacity:.45;cursor:default}
+section.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:28px}
+section.info div{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:16px;padding:16px 18px}
+section.info h3{margin:0 0 6px;font:600 19px/1.2 Fredoka,sans-serif;color:var(--gold)}
+section.info p{margin:0;color:var(--muted);font-size:15px}
+kbd{font:700 13px Nunito,sans-serif;background:#ffffff1f;border:1px solid #ffffff3a;border-radius:6px;padding:1px 6px;color:var(--snow)}
+footer{max-width:1040px;margin:0 auto;padding:0 16px 32px;color:#8ea2bf;font-size:13px}
+@media(max-width:600px){h1 .a{font-size:28px}h1 .b{font-size:40px}.frame{padding:8px;border-radius:16px}.card h2{font-size:22px}ol li{padding:10px}}
+</style>
+</head>
+<body>
+<header>
+ <h1><span class="a">Pekka Poron</span><span class="b">JOULUKUU</span></h1>
+ <p>Iltalehden ja Alexpressin joulukalenteripeli vuodelta 1995. Alkuperäinen CD-ROM pyörii nyt selaimessa.</p>
+</header>
+
+<main>
+ <div class="frame">
+  <div class="stage" id="stage">
+   <canvas id="canvas" tabindex="-1" oncontextmenu="event.preventDefault()"></canvas>
+
+   <div class="panel" id="start">
+    <div class="card">
+     <h2>Avaa joulukalenteri</h2>
+     <p>Peli tarvitsee alkuperäisen CD-levyn kuvan. Se ladataan kerran, ja sen jälkeen peli käynnistyy tällä laitteella yhdellä napilla.</p>
+     <div class="row" id="cachedRow" hidden style="margin-bottom:14px">
+      <button class="btn" id="playCached" type="button">Pelaa</button>
+      <button class="ghost" id="forget" type="button">Unohda levykuva</button>
+     </div>
+     <ol>
+      <li><b class="n">1</b><span>Lataa levykuva <b>JOULUKUU.iso</b> (313 Mt) Internet Archivesta:<br><a href="https://archive.org/download/JOULUKUU/JOULUKUU.iso">archive.org/download/JOULUKUU/JOULUKUU.iso</a></span></li>
+      <li><b class="n">2</b><span>
+       <label class="drop" id="drop">
+        <input type="file" id="iso" accept=".iso,application/x-iso9660-image,application/octet-stream">
+        <span class="btn alt" style="display:inline-flex;align-items:center">Valitse JOULUKUU.iso</span>
+        <span class="small" style="display:block;margin-top:8px">tai pudota tiedosto tähän</span>
+       </label>
+      </span></li>
+     </ol>
+     <label class="check"><input type="checkbox" id="remember" checked> Muista levykuva tällä laitteella</label>
+     <p class="err" id="err" hidden></p>
+    </div>
+   </div>
+
+   <div class="panel" id="loading" hidden>
+    <div class="card">
+     <h2 id="loadTitle">Puretaan levyä…</h2>
+     <div class="bar"><i id="barFill"></i></div>
+     <p class="small" id="loadText">0 %</p>
+    </div>
+   </div>
+
+   <div class="panel" id="ended" hidden>
+    <div class="card">
+     <h2>Hyvää joulua!</h2>
+     <p>Peli suljettiin.</p>
+     <button class="btn" type="button" id="again">Pelaa uudelleen</button>
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <div class="tools">
+  <span class="small">Pelataan hiirellä tai sormella. ScummVM:n valikko aukeaa näppäimillä <kbd>Ctrl</kbd> + <kbd>F5</kbd>.</span>
+  <span class="row">
+   <button class="ghost" id="full" type="button" disabled>Koko näyttö</button>
+   <button class="ghost" id="restart" type="button" disabled>Aloita alusta</button>
+  </span>
+ </div>
+
+ <section class="info">
+  <div><h3>Mikä tämä on?</h3><p>Pekka Poron Joulukuu on suomalainen joulupeli, jossa avataan joulukalenterin luukkuja, selvitetään tonttujen Tanen ja Vänen sotkuja ja tutustutaan jouluperinteisiin.</p></div>
+  <div><h3>Miten se toimii?</h3><p>Peli on tehty Macromedia Directorilla. ScummVM:n Director-moottori ajaa alkuperäiset pelitiedostot suoraan selaimessa. Mitään ei asenneta.</p></div>
+  <div><h3>Mihin levykuva menee?</h3><p>Levykuva luetaan vain omalla laitteellasi. Jos muistaminen on valittuna, selain säilyttää sen omassa tallennustilassaan seuraavaa kertaa varten.</p></div>
+ </section>
+</main>
+
+<footer>
+ Peli © 1995 Alexpress Oy / Iltalehti. Selainmoottori: <a href="https://www.scummvm.org/">ScummVM</a> (GPL-lisenssi, ks. COPYING.ScummVM ja README.md).
+</footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const GAME_DIR = "/games/joulukuu";
+const DB = "joulukuu", STORE = "iso", KEY = "JOULUKUU.iso";
+let started = false;
+
+/* ---------- pieni IndexedDB-apu: säilytetään levykuva, jos selain sallii ---------- */
+function idb() {
+  return new Promise((res, rej) => {
+    try {
+      const r = indexedDB.open(DB, 1);
+      r.onupgradeneeded = () => r.result.createObjectStore(STORE);
+      r.onsuccess = () => res(r.result);
+      r.onerror = () => rej(r.error);
+    } catch (e) { rej(e); }
+  });
+}
+async function idbDo(mode, fn) {
+  const db = await idb();
+  return new Promise((res, rej) => {
+    const tx = db.transaction(STORE, mode), st = tx.objectStore(STORE);
+    const r = fn(st);
+    tx.oncomplete = () => { res(r && r.result); db.close(); };
+    tx.onerror = tx.onabort = () => { rej(tx.error); db.close(); };
+  });
+}
+const getCached = () => idbDo("readonly", s => s.get(KEY)).catch(() => null);
+const putCached = blob => idbDo("readwrite", s => s.put(blob, KEY)).catch(e => console.warn("Levykuvan tallennus ei onnistunut", e));
+const delCached = () => idbDo("readwrite", s => s.delete(KEY)).catch(() => {});
+
+/* ---------- ISO 9660 -lukija ---------- */
+const CP437 = "ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜ¢£¥₧ƒáíóúñÑªº¿⌐¬½¼¡«»░▒▓│┤╡╢╖╕╣║╗╝╜╛┐└┴┬├─┼╞╟╚╔╩╦╠═╬╧╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀αßΓπΣσµτΦΘΩδ∞φε∩≡±≥≤⌠⌡÷≈°∙·√ⁿ²■\u00a0";
+const name437 = b => Array.from(b, c => c < 128 ? String.fromCharCode(c) : CP437[c - 128]).join("");
+
+function parseIso(u8) {
+  const S = 2048, dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength), files = [];
+  let pvd = -1;
+  for (let s = 16; s < 64 && (s + 1) * S <= u8.length; s++) {
+    const o = s * S;
+    if (u8[o] === 1 && name437(u8.subarray(o + 1, o + 6)) === "CD001") { pvd = o; break; }
+    if (u8[o] === 255) break;
+  }
+  if (pvd < 0) throw new Error("Tiedosto ei ole CD-levykuva (ISO 9660).");
+  const seen = new Set();
+  function walk(extent, size, prefix) {
+    if (seen.has(extent)) return; seen.add(extent);
+    let o = extent * S; const end = o + size;
+    while (o < end && o < u8.length) {
+      const len = u8[o];
+      if (len === 0) { o = (Math.floor(o / S) + 1) * S; continue; }
+      const ext = dv.getUint32(o + 2, true), dl = dv.getUint32(o + 10, true);
+      const flags = u8[o + 25], nl = u8[o + 32], id = u8.subarray(o + 33, o + 33 + nl);
+      if (!(nl === 1 && id[0] <= 1)) {
+        const nm = name437(id).replace(/;\d+$/, "").replace(/\.$/, "");
+        if (flags & 2) walk(ext, dl, prefix + "/" + nm);
+        else files.push({ path: prefix + "/" + nm, off: ext * S, len: dl });
+      }
+      o += len;
+    }
+  }
+  const r = pvd + 156;
+  walk(dv.getUint32(r + 2, true), dv.getUint32(r + 10, true), "");
+  return files;
+}
+
+/* ---------- näkymät ---------- */
+function show(id) { for (const p of ["start", "loading", "ended"]) $(p).hidden = p !== id; }
+function progress(title, frac, text) {
+  $("loadTitle").textContent = title;
+  $("barFill").style.width = Math.round(frac * 100) + "%";
+  $("loadText").textContent = text ?? Math.round(frac * 100) + " %";
+}
+function fail(msg) {
+  show("start"); $("err").hidden = false; $("err").textContent = msg;
+}
+const mb = n => (n / 1048576).toFixed(0) + " Mt";
+
+async function readBlob(blob) {
+  const buf = new Uint8Array(blob.size);
+  const rd = blob.stream().getReader();
+  let pos = 0, last = 0;
+  for (;;) {
+    const { done, value } = await rd.read();
+    if (done) break;
+    buf.set(value, pos); pos += value.length;
+    const now = performance.now();
+    if (now - last > 80) { last = now; progress("Luetaan levykuvaa…", pos / blob.size * 0.9, mb(pos) + " / " + mb(blob.size)); }
+  }
+  return buf;
+}
+
+async function start(blob, remember) {
+  if (started) return;
+  $("err").hidden = true;
+  show("loading");
+  $("stage").scrollIntoView({ block: "center" });
+  progress("Luetaan levykuvaa…", 0, "");
+  let u8, files;
+  try {
+    u8 = await readBlob(blob);
+    files = parseIso(u8);
+  } catch (e) {
+    console.error(e);
+    return fail(e && e.message ? e.message : "Levykuvan lukeminen epäonnistui.");
+  }
+  if (!files.some(f => /^\/JOULU95\.EXE$/i.test(f.path))) {
+    return fail("Tämä ei näytä olevan Pekka Poron Joulukuun levykuva (JOULU95.EXE puuttuu).");
+  }
+  started = true;
+  if (remember && !(blob instanceof Blob && blob.__cached)) putCached(blob);
+  // Asennusohjelman tiedostoja peli ei tarvitse
+  files = files.filter(f => !/^\/(_|SETUP\.|ASENNA\.EXE|DISK1\.ID)/i.test(f.path));
+  progress("Käynnistetään peliä…", 0.92, "Ladataan ScummVM-moottoria");
+
+  window.scummvmNoMidi = true;
+  try { await loadScript("extra-data.js"); } catch (e) { return fail("ScummVM:n datatiedostojen lataus epäonnistui."); }
+  window.scummvmArgs = ["--path=" + GAME_DIR, "--extrapath=/extra", "director"];
+  window.scummvmMount = FS => {
+    FS.mkdirTree("/extra");
+    for (const [name, b64] of Object.entries(window.scummvmExtraFiles || {})) {
+      const bin = atob(b64), out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      FS.writeFile("/extra/" + name, out);
+    }
+    for (const f of files) {
+      const full = GAME_DIR + f.path, dir = full.slice(0, full.lastIndexOf("/"));
+      FS.mkdirTree(dir);
+      FS.writeFile(full, u8.subarray(f.off, f.off + f.len), { canOwn: true });
+    }
+  };
+  window.Module = {
+    canvas: $("canvas"),
+    print: t => console.log(t),
+    printErr: t => console.warn(t),
+    setStatus: s => {
+      const m = /([^(]+)\((\d+(?:\.\d+)?)\/(\d+)\)/.exec(s || "");
+      if (m) progress("Käynnistetään peliä…", 0.92 + 0.08 * (+m[2] / +m[3]), "Ladataan ScummVM-moottoria");
+    },
+    onRuntimeInitialized: () => {
+      show(null);
+      $("stage").scrollIntoView({ block: "center", behavior: "smooth" });
+      $("full").disabled = false; $("restart").disabled = false;
+      $("canvas").focus();
+    },
+    onExit: () => show("ended"),
+    onAbort: () => fail("Peli kaatui. Lataa sivu uudelleen ja yritä uudestaan."),
+  };
+  loadScript("scummvm.js").catch(() => fail("ScummVM-moottorin lataus epäonnistui."));
+}
+
+function loadScript(src) {
+  return new Promise((res, rej) => {
+    const s = document.createElement("script");
+    s.src = src; s.onload = res; s.onerror = rej;
+    document.body.appendChild(s);
+  });
+}
+
+/* ---------- tapahtumat ---------- */
+$("iso").addEventListener("change", e => {
+  const f = e.target.files && e.target.files[0];
+  if (f) start(f, $("remember").checked);
+});
+const drop = $("drop");
+["dragenter", "dragover"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave", "drop"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", e => {
+  const f = e.dataTransfer && e.dataTransfer.files[0];
+  if (f) start(f, $("remember").checked);
+});
+$("playCached").addEventListener("click", async () => {
+  const b = await getCached();
+  if (!b) { $("cachedRow").hidden = true; return fail("Tallennettua levykuvaa ei löytynyt. Valitse tiedosto uudelleen."); }
+  b.__cached = true;
+  start(b, false);
+});
+$("forget").addEventListener("click", async () => { await delCached(); $("cachedRow").hidden = true; });
+$("full").addEventListener("click", () => {
+  const el = $("stage");
+  try { (el.requestFullscreen || el.webkitRequestFullscreen).call(el)?.catch?.(() => {}); } catch (e) {}
+});
+const reload = () => location.reload();
+$("restart").addEventListener("click", reload);
+$("again").addEventListener("click", reload);
+
+getCached().then(b => { if (b && b.size) { $("cachedRow").hidden = false; } });
+}
+</script>
+</body>
+</html>
